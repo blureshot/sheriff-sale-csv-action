@@ -1,0 +1,22 @@
+name: "Sheriff sale CSV check"
+description: "Check county auction dates, judgments and bids and estimate potential surplus."
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  path:
+    description: Input to validate relative to the workspace
+    required: true
+outputs:
+  errors:
+    description: Number of findings
+    value: ${{ steps.validate.outputs.errors }}
+runs:
+  using: composite
+  steps:
+    - id: validate
+      shell: bash
+      env:
+        FILE_PATH: ${{ inputs.path }}
+      run: |
+          python3 "$GITHUB_ACTION_PATH/check.py" -- "$FILE_PATH"
